@@ -101,7 +101,7 @@ app.get('/', (req, res) => {
 // Serve robots.txt & sitemap.xml for SEO crawlers
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain');
-  res.send(`User-agent: *\n\nSitemap: https://couriermedicines.com/sitemap.xml`);
+  res.send(`User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: Googlebot\nAllow: /\n\nUser-agent: Bingbot\nAllow: /\n\nSitemap: https://couriermedicines.com/sitemap.xml`);
 });
 
 app.get('/sitemap.xml', (req, res) => {
@@ -118,6 +118,11 @@ app.get('/sitemap.xml', (req, res) => {
 app.get('/googlef5645ebef820ac0a.html', (req, res) => {
   res.type('text/html');
   res.send('google-site-verification: googlef5645ebef820ac0a.html');
+});
+
+app.get('/BingSiteAuth.xml', (req, res) => {
+  res.type('application/xml');
+  res.send(`<?xml version="1.0"?>\n<users>\n\t<user>3D5AF4F928EA8000E2043D80A5BB2D15</user>\n</users>`);
 });
 
 // Catch-all route (404)
